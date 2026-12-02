@@ -1,0 +1,37 @@
+<?php
+/**
+ * Plugin Name: WAREEM Core
+ * Description: Cœur du plugin WAREEM : jeux, participations, classements, consentement et exports.
+ * Version: 0.1.0
+ * Requires at least: 6.2
+ * Requires PHP: 8.0
+ * Author: DBH (Deep Business Hub)
+ * Text Domain: wareem-core
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'WAREEM_CORE_VERSION', '0.1.0' );
+define( 'WAREEM_CORE_DIR', plugin_dir_path( __FILE__ ) );
+define( 'WAREEM_CORE_DB_VERSION', '1' );
+
+require_once WAREEM_CORE_DIR . 'includes/install.php';
+require_once WAREEM_CORE_DIR . 'includes/post-types.php';
+
+register_activation_hook( __FILE__, 'wareem_core_activate' );
+register_deactivation_hook( __FILE__, 'wareem_core_deactivate' );
+
+add_action( 'init', 'wareem_core_register_post_types' );
+add_action( 'plugins_loaded', 'wareem_core_maybe_upgrade_db' );
+
+function wareem_core_activate() {
+	wareem_core_create_tables();
+	wareem_core_register_post_types();
+	flush_rewrite_rules();
+}
+
+function wareem_core_deactivate() {
+	flush_rewrite_rules();
+}
