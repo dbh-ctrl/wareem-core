@@ -14,6 +14,18 @@ jobs:
       - name: Récupérer le code
         uses: actions/checkout@v4
 
+      - name: Diagnostic des secrets (longueurs seulement)
+        env:
+          H: ${{ secrets.FTP_HOST }}
+          U: ${{ secrets.FTP_USER }}
+          P: ${{ secrets.FTP_PASSWORD }}
+          D: ${{ secrets.FTP_REMOTE_DIR }}
+        run: |
+          echo "FTP_HOST: ${#H} caractères"
+          echo "FTP_USER: ${#U} caractères"
+          echo "FTP_PASSWORD: ${#P} caractères"
+          echo "FTP_REMOTE_DIR: ${#D} caractères"
+
       - name: Copier le plugin sur le serveur (FTP)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
