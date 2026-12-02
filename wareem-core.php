@@ -23,6 +23,7 @@ require_once WAREEM_CORE_DIR . 'includes/post-types.php';
 require_once WAREEM_CORE_DIR . 'includes/meta.php';
 require_once WAREEM_CORE_DIR . 'includes/games-registry.php';
 require_once WAREEM_CORE_DIR . 'includes/gallery/shortcode.php';
+require_once WAREEM_CORE_DIR . 'includes/games/render.php';
 
 register_activation_hook( __FILE__, 'wareem_core_activate' );
 register_deactivation_hook( __FILE__, 'wareem_core_deactivate' );
@@ -30,6 +31,8 @@ register_deactivation_hook( __FILE__, 'wareem_core_deactivate' );
 add_action( 'init', 'wareem_core_register_post_types' );
 add_action( 'init', 'wareem_core_register_meta' );
 add_action( 'init', 'wareem_core_register_shortcodes' );
+add_filter( 'the_content', 'wareem_core_append_game_to_content', 20 );
+add_action( 'wp_enqueue_scripts', 'wareem_core_enqueue_game_assets' );
 add_action( 'plugins_loaded', 'wareem_core_maybe_upgrade_db' );
 
 function wareem_core_activate() {

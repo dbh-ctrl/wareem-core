@@ -1,0 +1,18 @@
+/* Jeux WAREEM : version minimale, légère. */
+.wareem-game { margin-top: 2rem; padding: 1.25rem; background: #16133A; border-radius: 16px; color: #F4F1FF; text-align: center; }
+.wareem-game__hint { color: #c2bed8; margin: 0 0 1rem; }
+.wareem-game__question { border: 0; margin: 0 0 1rem; padding: 0; }
+.wareem-game__question legend { font-weight: 600; margin-bottom: .75rem; }
+.wareem-game__choice, .wareem-game__spin, .wareem-game__next { margin: .25rem; padding: .6rem 1.1rem; border: 1px solid #c2bed8; border-radius: 999px; background: transparent; color: #F4F1FF; cursor: pointer; font: inherit; }
+.wareem-game__choice:disabled { cursor: default; }
+.wareem-game__choice.is-correct { background: #15c1ad; border-color: #15c1ad; color: #111430; }
+.wareem-game__choice.is-wrong { background: #ee477a; border-color: #ee477a; }
+.wareem-game__spin, .wareem-game__next { background: #f2af26; border-color: #f2af26; color: #111430; font-weight: 600; }
+.wareem-game__result { font-weight: 600; color: #f2af26; }
+.wareem-game__wheel-wrap { display: grid; place-items: center; margin: .5rem 0 1rem; }
+.wareem-game__wheel { width: 220px; height: 220px; border-radius: 50%; transition: transform 3s cubic-bezier(.2,.8,.2,1); background: conic-gradient(#f2af26 0 90deg, #15c1ad 90deg 180deg, #ee477a 180deg 270deg, #c2bed8 270deg 360deg); }
+.wareem-game__scratch-wrap { position: relative; width: 300px; max-width: 100%; margin: 0 auto; }
+.wareem-game__reveal { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; font-family: "Russo One", sans-serif; font-size: 1.3rem; color: #f2af26; opacity: 0; transition: opacity .4s; }
+.wareem-game__reveal.is-visible { opacity: 1; }
+.wareem-game__canvas { position: relative; width: 100%; height: auto; border-radius: 12px; touch-action: none; cursor: crosshair; }
+.wareem-game__noscript { color: #c2bed8; }
