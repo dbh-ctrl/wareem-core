@@ -1,0 +1,16 @@
+/* Galerie WAREEM : léger, mobile-first, sans dépendance. */
+.wareem-gallery { --w-fond: #111430; --w-or: #f2af26; --w-turquoise: #15c1ad; --w-texte: #F4F1FF; --w-texte-2: #c2bed8; --w-carte: #16133A; color: var(--w-texte); }
+.wareem-gallery__filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.25rem; }
+.wareem-gallery__filter { padding: .4rem .9rem; border: 1px solid var(--w-texte-2); border-radius: 999px; color: var(--w-texte); text-decoration: none; }
+.wareem-gallery__filter.is-active, .wareem-gallery__filter:hover { border-color: var(--w-or); color: var(--w-or); }
+.wareem-gallery__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .wareem-gallery__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .wareem-gallery__grid { grid-template-columns: repeat(3, 1fr); } }
+.wareem-gallery__card { background: var(--w-carte); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+.wareem-gallery__media img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.wareem-gallery__type { color: var(--w-turquoise); font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+.wareem-gallery__title { margin: 0; font-size: 1.25rem; }
+.wareem-gallery__title a { color: inherit; text-decoration: none; }
+.wareem-gallery__excerpt { margin: 0; color: var(--w-texte-2); }
+.wareem-gallery__cta { align-self: flex-start; margin-top: auto; padding: .5rem 1.1rem; border-radius: 999px; background: var(--w-or); color: var(--w-fond); text-decoration: none; font-weight: 600; }
+.wareem-gallery__empty { color: var(--w-texte-2); }
